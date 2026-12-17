@@ -30,7 +30,11 @@ def random_string():
     len(TARGET) times. Each time, add random.choice(CHARS) to it.
     """
     # TODO: your code here
-    pass
+    word=""
+    n=len(TARGET)
+    for i in range(n):
+         word+=random.choice(CHARS)
+    return word
 
 
 def fitness(s):
@@ -46,8 +50,11 @@ def fitness(s):
     and compare s[i] with TARGET[i]. Keep a counter.
     """
     # TODO: your code here
-    pass
-
+    counter=0
+    for i in range(len(TARGET)):
+        if(s[i]==TARGET[i]):
+            counter=counter+1
+    return counter
 
 def pick_parent(population):
     """
@@ -64,7 +71,15 @@ def pick_parent(population):
     (Or, if you're curious: max(the_three, key=fitness).)
     """
     # TODO: your code here
-    pass
+    s=random.sample(population,3)
+    maxstring=s[0]
+    maxscore=fitness(maxstring)
+    for i in s:
+        currscore=fitness(i)
+        if currscore>maxscore:
+            maxstring=i
+            maxscore=currscore
+    return maxstring
 
 
 def crossover(a, b):
@@ -78,7 +93,12 @@ def crossover(a, b):
     Hint: use slicing.  half = len(a) // 2   then   a[:half] and b[half:]
     """
     # TODO: your code here
-    pass
+    half=len(a)//2  
+    s=""
+    ahalf=a[:half]
+    bhalf=b[half:]
+    s=ahalf+bhalf
+    return s
 
 
 def mutate(s, rate=MUTATION_RATE):
@@ -97,9 +117,15 @@ def mutate(s, rate=MUTATION_RATE):
         else:                       add c
     """
     # TODO: your code here
-    pass
+    k=""
+    for c in s:
+        if random.random()<rate:
+            k=k+random.choice(CHARS)
+        else:
+            k=k+c
+    return k
 
-
+    
 def main():
     """
     Run the whole genetic algorithm.
@@ -125,7 +151,25 @@ def main():
         Done!
     """
     # TODO: your code here
-    pass
+    population=[random_string() for i in range(POP_SIZE)] 
+    target_length=len(TARGET)
+    for maxi in range(MAX_GENERATIONS):
+        best=max(population,key=fitness)
+        gennumber=maxi
+        bestfitness=fitness(best)
+        print(f"Gen {gennumber}:  {best}  ({bestfitness}/{target_length})")
+        if bestfitness==target_length :
+            print("Done!")
+            return
+        nextgen=[best]
+        while len(nextgen)<POP_SIZE:
+            parentone=pick_parent(population)
+            parenttwo=pick_parent(population)
+            k=crossover(parentone,parenttwo)
+            child=mutate(k)
+            nextgen.append(child)
+        population=nextgen
+    print("Did not converge")
 
 
 # ---------------- Tests: run this file to check your functions ----------------
@@ -164,4 +208,4 @@ if __name__ == "__main__":
 
     print("\nAll tests passed! Now uncomment main() below and run again.")
 
-    # main()
+    main()

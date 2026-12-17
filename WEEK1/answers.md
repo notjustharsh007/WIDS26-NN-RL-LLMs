@@ -1,0 +1,4 @@
+    what happens with MUTATION_RATE = 0? With 0.5? Why?
+    with mutation rate 0 and 0.5 the total test cases would exceed the maximum generations and still the bestfitness would not match the total_length(i.e =11). Although with mutation rate 0.5(around 7/11 or 8/11) the fitness would be higher as compared to mutation rate 0 (around 4/11).
+    Why:
+    With mutation rate 0, no new characters can ever appear to fix missing positions so it gets stuck early, while with 0.5, too many random changes keep breaking good matches before it can reach full length. It needs a small mutation rate to add missing letters without ruining the matches already found.
